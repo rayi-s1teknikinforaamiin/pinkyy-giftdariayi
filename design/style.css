@@ -1,0 +1,758 @@
+:root {
+  --coral: #dc8e7f;
+  --pink: #f5b9d0;
+  --white: #fffdfd;
+  --ink: #57545a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #eeedef;
+  color: var(--ink);
+  overflow-x: hidden;
+  transition: background 1.8s, color 1.5s;
+}
+
+body.pink-mode {
+  background: #fff0f5;
+  color: #795363;
+}
+
+/* OPENING */
+
+.opening {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.opening::before {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  background: #e8b1a6;
+  filter: blur(100px);
+  opacity: .25;
+  border-radius: 50%;
+}
+
+.opening-label {
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #a18e8e;
+  margin-bottom: 35px;
+  position: relative;
+}
+
+.opening h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 7vw, 53px);
+  font-weight: 500;
+  margin-bottom: 13px;
+  position: relative;
+}
+
+.opening p {
+  color: #969096;
+  font-size: 13px;
+  line-height: 1.8;
+  position: relative;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+  margin: 65px 0 30px;
+  perspective: 1000px;
+}
+
+.envelope {
+  width: 270px;
+  height: 175px;
+  position: relative;
+  border-radius: 5px;
+  box-shadow: 0 20px 45px #70605e20;
+  cursor: pointer;
+  transition: transform .7s;
+}
+
+.envelope:hover {
+  transform: translateY(-7px);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #e7d9d4;
+  border-radius: 5px;
+}
+
+.envelope-front {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 135px solid transparent;
+  border-right: 135px solid transparent;
+  border-bottom: 110px solid #e9d4cf;
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 135px solid transparent;
+  border-right: 135px solid transparent;
+  border-top: 105px solid #d9a89d;
+  transform-origin: top;
+  transition: transform .8s ease;
+  z-index: 4;
+}
+
+.envelope.opened .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-letter {
+  position: absolute;
+  width: 230px;
+  height: 145px;
+  background: #fff;
+  left: 20px;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: var(--coral);
+  transition: transform 1s ease;
+}
+
+.envelope.opened .envelope-letter {
+  transform: translateY(-115px);
+}
+
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 80px;
+  transform: translateX(-50%);
+  width: 35px;
+  height: 35px;
+  background: #c98277;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+
+.open-button {
+  border: 1px solid #d7a59c;
+  padding: 13px 28px;
+  border-radius: 30px;
+  background: transparent;
+  color: #ad756b;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.open-button:hover {
+  background: #d7a59c;
+  color: white;
+}
+
+/* LETTER */
+
+.letter-content {
+  max-width: 700px;
+  margin: auto;
+  padding: 100px 25px 70px;
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1.5s, transform 1.5s;
+  pointer-events: none;
+}
+
+.letter-content.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.letter-date {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #b58b85;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.letter-content > h2 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  font-size: clamp(30px, 6vw, 43px);
+  font-weight: 500;
+  margin-bottom: 65px;
+}
+
+.letter-section {
+  margin-bottom: 75px;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.letter-section p {
+  margin-bottom: 20px;
+}
+
+.letter-section h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.small-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #bc938c;
+  margin-bottom: 15px;
+}
+
+/* ARRIVAL */
+
+.arrival {
+  padding: 65px 25px;
+  margin: 0 -25px 75px;
+  border-radius: 25px;
+  background: #fff8fa;
+  box-shadow: 0 15px 50px #e8a9c020;
+  transition: background 1.5s;
+}
+
+.pink-mode .arrival {
+  background: white;
+}
+
+.arrival h3,
+.pinky h3,
+.wishes h3 {
+  color: #d47c9e;
+}
+
+.arrival p {
+  color: #906b7c;
+}
+
+/* PINKY */
+
+.pinky {
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.pinky-symbol {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.pinky h3 {
+  font-size: 36px;
+}
+
+.pinky p {
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* WISHES */
+
+.wishes {
+  background: #fff8fa;
+  border-left: 3px solid #e7a5bd;
+  padding: 30px;
+  border-radius: 5px 15px 15px 5px;
+}
+
+.signature {
+  text-align: center;
+  padding: 60px 15px;
+}
+
+.signature h2 {
+  font-size: 36px;
+  color: #d17e9d;
+  margin-bottom: 20px;
+}
+
+.signature p {
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* GIFT */
+
+.gift-section {
+  text-align: center;
+  padding: 65px 15px 100px;
+}
+
+.gift-section h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: #d47c9e;
+  font-weight: 500;
+}
+
+.gift-section p {
+  font-size: 13px;
+  color: #a47b8c;
+  margin: 12px 0 25px;
+}
+
+.gift-box {
+  width: 105px;
+  height: 90px;
+  margin: 35px auto;
+  position: relative;
+  cursor: pointer;
+  animation: giftBounce 2s infinite ease-in-out;
+}
+
+.gift-body {
+  position: absolute;
+  width: 100px;
+  height: 65px;
+  bottom: 0;
+  left: 2px;
+  background: #f1a9c4;
+  border: 3px solid #d984a7;
+  border-radius: 4px;
+}
+
+.gift-lid {
+  position: absolute;
+  width: 112px;
+  height: 22px;
+  left: -4px;
+  top: 15px;
+  background: #f7c3d7;
+  border: 3px solid #d984a7;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.gift-ribbon {
+  position: absolute;
+  width: 15px;
+  height: 68px;
+  background: #fff4f8;
+  left: 44px;
+  bottom: 0;
+  z-index: 1;
+}
+
+.gift-bow {
+  position: absolute;
+  top: -3px;
+  left: 33px;
+  color: #d984a7;
+  font-size: 35px;
+  z-index: 3;
+}
+
+@keyframes giftBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* GIFT POPUP & BOUQUET STAGE */
+
+.gift-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #674657b8;
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .5s;
+}
+
+.gift-popup.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.gift-card {
+  background: #fffafd;
+  width: 100%;
+  max-width: 440px;
+  max-height: 92svh;
+  overflow-y: auto;
+  border-radius: 26px;
+  padding: 26px 18px 28px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(85, 45, 65, 0.25);
+  transform: scale(.75);
+  transition: .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.gift-popup.show .gift-card {
+  transform: scale(1);
+}
+
+.gift-card h2 {
+  font-family: 'Playfair Display', serif;
+  color: #d47c9e;
+  font-weight: 500;
+  font-size: 26px;
+  margin-top: 8px;
+}
+
+.gift-card p {
+  color: #a47b8c;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* WADAH BUKET & 3 FOTO TAMBAHAN */
+.bouquet-stage {
+  position: relative;
+  width: 320px;
+  height: 335px;
+  margin: 14px auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#bouquetCanvas {
+  width: 320px;
+  height: 320px;
+  display: block;
+  position: relative;
+  z-index: 2;
+  transition: filter 0.4s ease;
+}
+
+#bouquetCanvas.pixelating {
+  image-rendering: pixelated;
+}
+
+/* ELEMEN 3 FOTO DI DALAM BUKET */
+.bouquet-photo {
+  position: absolute;
+  width: 82px;
+  height: auto;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  /* Menghilangkan background hitam murni pada gambar agar menyatu seperti stiker/gantungan */
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 6px 10px rgba(130, 75, 100, 0.25));
+  transition:
+    opacity 0.65s ease,
+    transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Posisi Awal sebelum muncul (tersembunyi di tengah buket) */
+.bouquet-photo.photo-1 {
+  top: 22px;
+  left: 26px;
+  width: 80px;
+  transform: translate(40px, 60px) scale(0.2) rotate(-25deg);
+}
+
+.bouquet-photo.photo-2 {
+  top: 2px;
+  left: 50%;
+  width: 84px;
+  transform: translate(-50%, 70px) scale(0.2) rotate(0deg);
+  z-index: 5;
+}
+
+.bouquet-photo.photo-3 {
+  top: 26px;
+  right: 22px;
+  width: 86px;
+  transform: translate(-40px, 60px) scale(0.2) rotate(25deg);
+}
+
+/* State setelah buket selesai di-generate: foto menyembul keluar! */
+.bouquet-stage.revealed .bouquet-photo {
+  opacity: 1;
+}
+
+.bouquet-stage.revealed .bouquet-photo.photo-1 {
+  transform: translate(0, 0) scale(1) rotate(-14deg);
+  transition-delay: 0.05s;
+}
+
+.bouquet-stage.revealed .bouquet-photo.photo-2 {
+  transform: translate(-50%, 0) scale(1.05) rotate(2deg);
+  transition-delay: 0.2s;
+}
+
+.bouquet-stage.revealed .bouquet-photo.photo-3 {
+  transform: translate(0, 0) scale(1) rotate(14deg);
+  transition-delay: 0.35s;
+}
+
+/* Efek interaktif kalau fotonya disentuh/di-hover */
+.bouquet-stage.revealed .bouquet-photo.photo-1:hover {
+  transform: translateY(-8px) scale(1.22) rotate(-6deg);
+  z-index: 10;
+}
+
+.bouquet-stage.revealed .bouquet-photo.photo-2:hover {
+  transform: translate(-50%, -8px) scale(1.25) rotate(0deg);
+  z-index: 10;
+}
+
+.bouquet-stage.revealed .bouquet-photo.photo-3:hover {
+  transform: translateY(-8px) scale(1.22) rotate(6deg);
+  z-index: 10;
+}
+
+/* Lapisan bunga depan supaya gagang/bawah foto terlihat tertanam di buket */
+.bouquet-front-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.gen-status {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #cf85a4;
+  text-transform: uppercase;
+  min-height: 18px;
+  margin-bottom: 6px;
+  transition: opacity 0.4s;
+}
+
+.close-gift {
+  border: none;
+  background: #edb4cb;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 26px;
+  margin-top: 18px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.close-gift:hover {
+  background: #df96b4;
+  transform: translateY(-2px);
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #b68d9d;
+}
+
+/* FALLING PETALS */
+
+.petal {
+  position: fixed;
+  top: -30px;
+  z-index: 10;
+  pointer-events: none;
+  color: #e99bb8;
+  animation: falling linear forwards;
+  opacity: .8;
+}
+
+@keyframes falling {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: .8; }
+  100% {
+    transform: translateY(110vh) rotate(500deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:480px) {
+  .envelope {
+    transform: scale(.9);
+  }
+
+  .letter-section {
+    font-size: 14px;
+  }
+
+  .arrival {
+    padding: 35px 22px;
+  }
+
+  .bouquet-stage {
+    width: 290px;
+    height: 305px;
+  }
+
+  #bouquetCanvas {
+    width: 290px;
+    height: 290px;
+  }
+
+  .bouquet-photo.photo-1 { width: 72px; left: 18px; }
+  .bouquet-photo.photo-2 { width: 76px; }
+  .bouquet-photo.photo-3 { width: 78px; right: 16px; }
+}
+
+/* LEMBAR SURAT: tiap bagian terasa seperti halaman kertas tersendiri */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Patrick+Hand&display=swap');
+
+.letter-content {
+  max-width: 760px;
+  padding: 62px 22px 70px;
+}
+.letter-content > h2 {
+  margin-bottom: 42px;
+}
+.letter-date {
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  letter-spacing: 1px;
+  text-transform: none;
+}
+.letter-section {
+  position: relative;
+  margin: 0 auto 34px;
+  padding: 48px clamp(25px, 7vw, 66px) 52px;
+  max-width: 680px;
+  min-height: 260px;
+  line-height: 2.05;
+  font-family: 'Patrick Hand', 'DM Sans', sans-serif;
+  font-size: 19px;
+  color: #62565a;
+  background:
+    linear-gradient(90deg, transparent 0 43px, #e9b9c7 44px, transparent 45px),
+    repeating-linear-gradient(to bottom, #fffefa 0 35px, #e9e4dc 36px, #fffefa 37px);
+  border: 1px solid #eee2dc;
+  border-radius: 3px 5px 4px 3px;
+  box-shadow: 0 8px 22px #74545b18, 0 2px 4px #74545b12;
+  transform: rotate(-.35deg);
+}
+.letter-section:nth-of-type(even) { transform: rotate(.4deg); }
+.letter-section::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 18px;
+  bottom: 18px;
+  width: 8px;
+  background: radial-gradient(circle, #e8c4ce 2px, transparent 2.5px) center top / 8px 25px repeat-y;
+  opacity: .75;
+}
+.letter-section::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(225deg, #f0e5df 0 49%, #fffefa 51%);
+  filter: drop-shadow(-2px 2px 2px #8b6d6d18);
+}
+.letter-section p {
+  margin-bottom: 19px;
+  position: relative;
+  z-index: 1;
+}
+.letter-section h3 {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(32px, 6vw, 42px);
+  color: #c87996;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+.letter-section .small-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b88b98;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+.letter-section.arrival,
+.letter-section.wishes {
+  background:
+    linear-gradient(90deg, transparent 0 43px, #e9b9c7 44px, transparent 45px),
+    repeating-linear-gradient(to bottom, #fff8fb 0 35px, #efdce4 36px, #fff8fb 37px);
+  border: 1px solid #efdce4;
+}
+.letter-section.pinky {
+  background:
+    linear-gradient(90deg, transparent 0 43px, #e9b9c7 44px, transparent 45px),
+    repeating-linear-gradient(to bottom, #fffdfd 0 35px, #eee2e5 36px, #fffdfd 37px);
+}
+.letter-section.pinky .pinky-symbol { position: relative; z-index: 1; }
+.signature {
+  margin: 45px auto 35px;
+  max-width: 680px;
+  padding: 48px 25px;
+  background: #fffafd;
+  border: 1px dashed #e6b5c8;
+  box-shadow: 0 8px 22px #74545b12;
+  transform: rotate(-.25deg);
+}
+.signature h2 {
+  font-family: 'Caveat', cursive;
+}
+.gift-section {
+  padding-top: 55px;
+}
+@media(max-width:480px) {
+  .letter-section {
+    padding: 42px 22px 42px 51px;
+    font-size: 17px;
+    background-position: 0 0, 0 0;
+  }
+  .letter-section::before { left: 10px; }
+}
